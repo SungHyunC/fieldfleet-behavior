@@ -1,0 +1,28 @@
+name: Behavior CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Configure and build standalone
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+      - name: Run state machine tests
+        run: ctest --test-dir build --build-config Release --output-on-failure
+      - name: Run mission example
+        run: ./build/fieldfleet_behavior_example
+      - name: Build and run as a CMake subproject
+        run: |
+          cmake -S tests/embedding -B build-embedding -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-embedding --parallel
+          ./build-embedding/fieldfleet_behavior_embedding_smoke
