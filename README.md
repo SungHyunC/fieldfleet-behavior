@@ -2,6 +2,12 @@
 
 FieldFleet Behavior is a C++17 state machine for one vehicle in a simulated land survey. It turns telemetry and explicit mission events into a command, an event disposition, and a reason for each transition. The example completes two surveys in one sortie and lands at home. A separate run shows how the same state machine resumes after a route loss, commits to returning on low battery, and stops on a critical fault.
 
+Watch the recorded mission states change through takeoff, survey, return, and landing, with drone 1 stopping at a critical fault.
+
+![Animated 3D replay of the seed-42 FieldFleet survey: drone 1 fails at 10 seconds, drone 0 takes over three tasks, and both survivors land at 33 seconds with nine of nine cells surveyed.](https://raw.githubusercontent.com/SungHyunC/fieldfleet-scenarios/a0c29b0e31e735e0719d9279e11bb2d7b78dfc53/docs/media/fieldfleet-seed42-replay.webp)
+
+**[Watch the full 1080p replay (MP4)](https://raw.githubusercontent.com/SungHyunC/fieldfleet-scenarios/a0c29b0e31e735e0719d9279e11bb2d7b78dfc53/docs/media/fieldfleet-seed42-replay.mp4)**
+
 ```mermaid
 flowchart LR
     Idle -->|accept first assignment| Takeoff
